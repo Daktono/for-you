@@ -465,7 +465,7 @@
     .polaroid {
       background: #fffdf9;
       border-radius: 24px;
-      padding: 12px 12px 18px;
+      padding: 12px 12px 16px;
       box-shadow: 0 12px 26px rgba(125, 78, 90, 0.14);
       border: 2.5px solid #fff;
       cursor: pointer;
@@ -519,16 +519,34 @@
       display: flex;
     }
 
+    .polaroid-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
     .polaroid-date {
       display: inline-block;
-      align-self: flex-start;
       background: var(--pink-soft);
       color: var(--pink-deep);
       font-weight: 800;
       font-size: 0.82rem;
       padding: 4px 11px;
       border-radius: 999px;
-      margin-bottom: 6px;
+    }
+
+    .polaroid-place {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #fff2e2;
+      color: #8c5d47;
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
     }
 
     .polaroid-title {
@@ -539,10 +557,78 @@
       margin-bottom: 4px;
     }
 
+    .polaroid-footer {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 2px;
+    }
+
     .polaroid-desc {
       font-size: 0.9rem;
       color: var(--brown-soft);
       line-height: 1.38;
+      flex: 1;
+    }
+
+    /* Кнопка сердечка-лайка на карточке */
+    .like-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #fff0f4;
+      border: 1.5px solid #ffd1de;
+      color: var(--pink-deep);
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 0.84rem;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .like-btn:hover {
+      background: #ffe3ec;
+      transform: scale(1.06);
+    }
+
+    .like-btn.liked {
+      background: #ffe0ea;
+      border-color: #ff9bb5;
+      box-shadow: 0 3px 10px rgba(232, 90, 127, 0.18);
+    }
+
+    .like-btn.pop {
+      animation: heartPop 0.35s ease;
+    }
+
+    @keyframes heartPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.28); }
+      100% { transform: scale(1); }
+    }
+
+    /* Всплывающие мини-сердечки при клике */
+    .burst-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 400;
+      font-size: 1.1rem;
+      animation: burstUp 0.85s ease-out forwards;
+    }
+
+    @keyframes burstUp {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(0.7);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--dx), var(--dy)) scale(1.25);
+      }
     }
 
     /* Секретная карточка в конце таймлайна */
@@ -632,7 +718,7 @@
 
     .modal-img-box {
       width: 100%;
-      max-height: 58vh;
+      max-height: 56vh;
       border-radius: 20px;
       overflow: hidden;
       background: #ffe6ee;
@@ -644,7 +730,7 @@
 
     .modal-img-box img {
       width: 100%;
-      max-height: 58vh;
+      max-height: 56vh;
       object-fit: cover;
       display: block;
     }
@@ -913,9 +999,13 @@
         <img id="modalImg" src="" alt="" />
       </div>
       <div id="modalExtraIcon" style="display:none; font-size: 3.4rem; margin: 10px 0 8px;">💖</div>
-      <div class="polaroid-date" id="modalDate" style="margin: 0 auto 8px;"></div>
+      <div class="polaroid-meta" style="justify-content: center; margin-bottom: 8px;">
+        <span class="polaroid-date" id="modalDate"></span>
+        <span class="polaroid-place" id="modalPlace"></span>
+      </div>
       <h3 class="polaroid-title" id="modalTitle" style="font-size: 1.18rem; margin-bottom: 6px;"></h3>
-      <p class="polaroid-desc" id="modalDesc" style="font-size: 0.96rem;"></p>
+      <p class="polaroid-desc" id="modalDesc" style="font-size: 0.96rem; margin-bottom: 14px;"></p>
+      <div id="modalLikeWrap"></div>
     </div>
   </div>
 
@@ -933,7 +1023,10 @@
       <div class="story-photo" id="storyPhotoBox">
         <img id="storyImg" src="" alt="" />
       </div>
-      <span class="polaroid-date" id="storyDate"></span>
+      <div class="polaroid-meta" style="justify-content: center; margin-bottom: 8px;">
+        <span class="polaroid-date" id="storyDate"></span>
+        <span class="polaroid-place" id="storyPlace"></span>
+      </div>
       <h3 class="polaroid-title" id="storyTitle" style="font-size: 1.15rem; margin-bottom: 4px;"></h3>
       <p class="polaroid-desc" id="storyDesc" style="font-size: 0.95rem;"></p>
     </div>
@@ -1032,65 +1125,135 @@
     }
     updateDaysCounter();
 
-    /* ===== 3. ДАННЫЕ КАЛЕНДАРИКА И ТАЙМЛАЙН ===== */
+    /* ===== 3. ДАННЫЕ КАЛЕНДАРИКА, ЛОКАЦИИ И ЛАЙКИ ===== */
     const MEMORY_EVENTS = [
       {
+        id: '13-09',
         date: '13.09',
+        place: 'Измайловский лес',
         title: 'самое начало',
         desc: 'День, с которого началась наша история ♡',
         image: '13-09.jpg'
       },
       {
+        id: '11-10',
         date: '11.10',
+        place: 'Красная площадь',
         title: 'гуляем в районе красной площади',
         desc: '(других фоток не нашлось)',
         image: '11-10.jpg'
       },
       {
+        id: '16-10',
         date: '16.10',
+        place: 'Кофе "Планы на жизнь"',
         title: 'поход в кофейню!!',
         desc: 'Уютные посиделки за вкусным кофе ☕',
         image: '16-10.jpg'
       },
       {
+        id: '25-10',
         date: '25.10',
+        place: 'Парк искусств "Музеон"',
         title: 'парк искусства',
         desc: 'Прогулка среди красоты и вдохновения 🎨',
         image: '25-10.jpg'
       },
       {
+        id: '06-11',
         date: '06.11',
+        place: 'Поккельс',
         title: 'любимый поккельс 🔥',
         desc: 'Работка 🥰🥰',
         image: '06-11.jpg'
       },
       {
+        id: '09-11',
         date: '09.11',
+        place: 'МГТУ им.Н.Э.Баумана',
         title: 'тихий час)',
         desc: 'ты выглядишь тут очень мило 🥺',
         image: '09-11.jpg'
       },
       {
+        id: '14-11',
         date: '14.11',
+        place: 'Госпитальная набережная, 4',
         title: 'готовим вкусняшки 😋',
         desc: 'получилось даже вкусно',
         image: '14-11.jpg'
       },
       {
+        id: '26-11',
         date: '26.11',
+        place: 'Театральная площадь, 1',
         title: 'большой театр',
         desc: 'Волшебный вечер 🎭',
         image: '26-11.jpg'
       }
     ];
 
+    /* Сохранение и загрузка счётчика сердечек */
+    const STORAGE_LIKES_KEY = 'our_3_months_likes_v1';
+    let likesData = {};
+    try {
+      likesData = JSON.parse(localStorage.getItem(STORAGE_LIKES_KEY)) || {};
+    } catch (e) {
+      likesData = {};
+    }
+
+    function getLikes(id) {
+      return likesData[id] || 0;
+    }
+
+    function addLike(id, btnEl) {
+      likesData[id] = getLikes(id) + 1;
+      try {
+        localStorage.setItem(STORAGE_LIKES_KEY, JSON.stringify(likesData));
+      } catch (e) {}
+
+      // Обновляем все кнопки с этим id (и на карточке, и в модальном окне)
+      document.querySelectorAll(`.like-btn[data-id="${id}"]`).forEach(b => {
+        b.classList.add('liked');
+        b.querySelector('.like-count').textContent = likesData[id];
+        b.classList.remove('pop');
+        void b.offsetWidth;
+        b.classList.add('pop');
+      });
+
+      if (btnEl) {
+        const rect = btnEl.getBoundingClientRect();
+        spawnMiniBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
+      }
+    }
+
+    function spawnMiniBurst(x, y) {
+      const hearts = ['💗', '💖', '💕', '❤️'];
+      for (let i = 0; i < 6; i++) {
+        const el = document.createElement('span');
+        el.className = 'burst-heart';
+        el.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+        el.style.left = x + 'px';
+        el.style.top = y + 'px';
+        const angle = (Math.PI * 2 * i) / 6 + (Math.random() * 0.4 - 0.2);
+        const dist = 34 + Math.random() * 28;
+        el.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+        el.style.setProperty('--dy', (Math.sin(angle) * dist - 22) + 'px');
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 900);
+      }
+    }
+
     const timelineContainer = document.getElementById('memoriesTimeline');
     const photoModal = document.getElementById('photoModal');
     const modalImgBox = document.getElementById('modalImgBox');
     const modalImg = document.getElementById('modalImg');
     const modalExtraIcon = document.getElementById('modalExtraIcon');
+    const modalPlace = document.getElementById('modalPlace');
+    const modalLikeWrap = document.getElementById('modalLikeWrap');
 
     MEMORY_EVENTS.forEach(item => {
+      const count = getLikes(item.id);
       const row = document.createElement('div');
       row.className = 'timeline-item';
       row.innerHTML = `
@@ -1103,17 +1266,45 @@
               <span>${item.date}</span>
             </div>
           </div>
-          <span class="polaroid-date">${item.date}</span>
+          <div class="polaroid-meta">
+            <span class="polaroid-date">${item.date}</span>
+            <span class="polaroid-place">📍 ${item.place}</span>
+          </div>
           <div class="polaroid-title">${item.title}</div>
-          <div class="polaroid-desc">${item.desc}</div>
+          <div class="polaroid-footer">
+            <div class="polaroid-desc">${item.desc}</div>
+            <button type="button" class="like-btn ${count > 0 ? 'liked' : ''}" data-id="${item.id}" title="Поставить сердечко">
+              <span>❤️</span>
+              <span class="like-count">${count}</span>
+            </button>
+          </div>
         </div>
       `;
+
+      const likeBtn = row.querySelector('.like-btn');
+      likeBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        addLike(item.id, likeBtn);
+      });
 
       row.querySelector('.polaroid').addEventListener('click', () => {
         modalExtraIcon.style.display = 'none';
         document.getElementById('modalDate').textContent = item.date;
+        modalPlace.style.display = 'inline-flex';
+        modalPlace.textContent = `📍 ${item.place}`;
         document.getElementById('modalTitle').textContent = item.title;
         document.getElementById('modalDesc').textContent = item.desc;
+
+        const curCount = getLikes(item.id);
+        modalLikeWrap.innerHTML = `
+          <button type="button" class="like-btn ${curCount > 0 ? 'liked' : ''}" data-id="${item.id}" style="padding: 8px 16px; font-size: 0.92rem;">
+            <span>❤️</span>
+            <span class="like-count">${curCount}</span>
+          </button>
+        `;
+        const mLikeBtn = modalLikeWrap.querySelector('.like-btn');
+        mLikeBtn.addEventListener('click', () => addLike(item.id, mLikeBtn));
+
         modalImgBox.style.display = 'flex';
         modalImg.src = item.image;
         modalImg.onerror = () => { modalImgBox.style.display = 'none'; };
@@ -1140,6 +1331,8 @@
     document.getElementById('secretFutureCard').addEventListener('click', () => {
       spawnHeartRain(28);
       modalImgBox.style.display = 'none';
+      modalPlace.style.display = 'none';
+      modalLikeWrap.innerHTML = '';
       modalExtraIcon.style.display = 'block';
       document.getElementById('modalDate').textContent = 'Наши 3 месяца <3';
       document.getElementById('modalTitle').textContent = 'Дальше - только больше';
@@ -1182,6 +1375,7 @@
 
       document.getElementById('storyCounterBadge').textContent = `${idx + 1} / ${MEMORY_EVENTS.length}`;
       document.getElementById('storyDate').textContent = item.date;
+      document.getElementById('storyPlace').textContent = `📍 ${item.place}`;
       document.getElementById('storyTitle').textContent = item.title;
       document.getElementById('storyDesc').textContent = item.desc;
 
