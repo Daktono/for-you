@@ -677,7 +677,7 @@
       position: relative;
       background: #fffefb;
       border-radius: 16px;
-      padding: 12px 12px 18px;
+      padding: 12px 12px 14px;
       box-shadow: 0 12px 26px rgba(120, 72, 85, 0.15), 0 2px 6px rgba(120, 72, 85, 0.08);
       border: 2px solid #ffffff;
       cursor: pointer;
@@ -691,7 +691,6 @@
       z-index: 5;
     }
 
-    /* Декоративный полупрозрачный скотч сверху карточки */
     .washi-tape {
       position: absolute;
       top: -11px;
@@ -699,7 +698,7 @@
       transform: translateX(-50%) rotate(var(--tape-tilt, -2deg));
       width: 78px;
       height: 22px;
-      background: var(--tape-color, rgba(255, 179, 198, 0.72));
+      background: var(--tape-color, rgba(255, 173, 198, 0.72));
       backdrop-filter: blur(2px);
       border-left: 2px dashed rgba(255, 255, 255, 0.55);
       border-right: 2px dashed rgba(255, 255, 255, 0.55);
@@ -717,7 +716,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .scrap-photo img {
@@ -738,21 +737,14 @@
     .scrap-caption {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      padding: 0 4px;
+      justify-content: center;
     }
 
     .scrap-num {
       font-family: 'Comfortaa', cursive;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       color: var(--brown-soft);
-    }
-
-    .scrap-tag {
-      font-size: 0.85rem;
-      color: var(--pink-deep);
-      font-weight: 800;
     }
 
     /* ================= МОДАЛЬНОЕ ОКНО КАРТОЧКИ / СЮРПРИЗА ================= */
@@ -779,7 +771,7 @@
     .modal-card {
       background: #fffdf9;
       border-radius: 28px;
-      padding: 16px 16px 24px;
+      padding: 16px 16px 22px;
       max-width: 420px;
       width: 100%;
       box-shadow: 0 24px 50px rgba(60, 30, 40, 0.3);
@@ -791,6 +783,19 @@
 
     .modal-overlay.open .modal-card {
       transform: scale(1);
+    }
+
+    .modal-card.photo-only {
+      padding: 14px;
+    }
+
+    .modal-card.photo-only .modal-img-box {
+      margin-bottom: 0;
+      max-height: 75vh;
+    }
+
+    .modal-card.photo-only .modal-img-box img {
+      max-height: 75vh;
     }
 
     .modal-close {
@@ -1094,7 +1099,7 @@
       </div>
       <div class="sub-title-wrap">
         <h2 class="sub-title">Наш фотоальбом 📸</h2>
-        <p class="sub-subtitle">Любимые кадры, улыбки и моменты вместе ♡</p>
+        <p class="sub-subtitle">Любимые кадры (красивые или смешные ахахаххх)</p>
       </div>
     </div>
     <div class="scrapbook-grid" id="scrapbookGrid"></div>
@@ -1102,13 +1107,13 @@
 
   <!-- МОДАЛЬНОЕ ОКНО КАРТОЧКИ / СЮРПРИЗА -->
   <div class="modal-overlay" id="photoModal">
-    <div class="modal-card">
+    <div class="modal-card" id="modalCard">
       <button class="modal-close" id="closeModal">✕</button>
       <div class="modal-img-box" id="modalImgBox">
         <img id="modalImg" src="" alt="" />
       </div>
       <div id="modalExtraIcon" style="display:none; font-size: 3.4rem; margin: 10px 0 8px;">💖</div>
-      <div class="polaroid-meta" style="justify-content: center; margin-bottom: 8px;">
+      <div class="polaroid-meta" id="modalMetaWrap" style="justify-content: center; margin-bottom: 8px;">
         <span class="polaroid-date" id="modalDate"></span>
         <span class="polaroid-place" id="modalPlace"></span>
       </div>
@@ -1353,10 +1358,14 @@
 
     const timelineContainer = document.getElementById('memoriesTimeline');
     const photoModal = document.getElementById('photoModal');
+    const modalCard = document.getElementById('modalCard');
     const modalImgBox = document.getElementById('modalImgBox');
     const modalImg = document.getElementById('modalImg');
     const modalExtraIcon = document.getElementById('modalExtraIcon');
+    const modalMetaWrap = document.getElementById('modalMetaWrap');
     const modalPlace = document.getElementById('modalPlace');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDesc');
     const modalLikeWrap = document.getElementById('modalLikeWrap');
 
     MEMORY_EVENTS.forEach(item => {
@@ -1395,12 +1404,16 @@
       });
 
       row.querySelector('.polaroid').addEventListener('click', () => {
+        modalCard.classList.remove('photo-only');
         modalExtraIcon.style.display = 'none';
+        modalMetaWrap.style.display = 'flex';
         document.getElementById('modalDate').textContent = item.date;
         modalPlace.style.display = 'inline-flex';
         modalPlace.textContent = `📍 ${item.place}`;
-        document.getElementById('modalTitle').textContent = item.title;
-        document.getElementById('modalDesc').textContent = item.desc;
+        modalTitle.style.display = 'block';
+        modalTitle.textContent = item.title;
+        modalDesc.style.display = 'block';
+        modalDesc.textContent = item.desc;
 
         const curCount = getLikes(item.id);
         modalLikeWrap.innerHTML = `
@@ -1437,20 +1450,23 @@
 
     document.getElementById('secretFutureCard').addEventListener('click', () => {
       spawnHeartRain(28);
+      modalCard.classList.remove('photo-only');
       modalImgBox.style.display = 'none';
+      modalMetaWrap.style.display = 'flex';
       modalPlace.style.display = 'none';
       modalLikeWrap.innerHTML = '';
       modalExtraIcon.style.display = 'block';
       document.getElementById('modalDate').textContent = 'Наши 3 месяца <3';
-      document.getElementById('modalTitle').textContent = 'Дальше - только больше';
-      document.getElementById('modalDesc').textContent =
+      modalTitle.style.display = 'block';
+      modalTitle.textContent = 'Дальше - только больше';
+      modalDesc.style.display = 'block';
+      modalDesc.textContent =
         'Эти 3 месяца пролетели как один день. Впереди у нас ещё много новых дат, уютных вечерков, вкусняшек и общих воспоминаний. Люблю тебя!';
       photoModal.classList.add('open');
     });
 
-    /* ===== 4. ВКЛАДКА ФОТОАППАРАТ (СКРАПБУК ИЗ ПАПКИ Photo/) ===== */
-    // Поменяй это число на точное количество фоток в папке Photo (1.jpg, 2.jpg, 3.jpg...)
-    const PHOTO_COUNT = 8;
+    /* ===== 4. ВКЛАДКА ФОТОАППАРАТ (СКРАПБУК ИЗ ПАПКИ Photo/, 22 ФОТО БЕЗ ОПИСАНИЙ) ===== */
+    const PHOTO_COUNT = 22;
 
     const TAPE_COLORS = [
       'rgba(255, 173, 198, 0.72)',
@@ -1460,28 +1476,17 @@
       'rgba(235, 204, 255, 0.72)'
     ];
 
-    const CUTE_NOTES = [
-      'любимый кадр ♡',
-      'мы такие милые 🥺',
-      'в копилку памяти ✨',
-      'тёплый момент 🌸',
-      'просто мы 💕',
-      'улыбка дня 😊',
-      'счастливые 🥰',
-      'наш вайб ☁️'
-    ];
-
     let photoNumbers = Array.from({ length: PHOTO_COUNT }, (_, i) => i + 1);
     const scrapbookGrid = document.getElementById('scrapbookGrid');
 
     function openScrapPhotoModal(num) {
       const imgPath = `Photo/${num}.jpg`;
+      modalCard.classList.add('photo-only');
       modalExtraIcon.style.display = 'none';
-      modalPlace.style.display = 'none';
+      modalMetaWrap.style.display = 'none';
+      modalTitle.style.display = 'none';
+      modalDesc.style.display = 'none';
       modalLikeWrap.innerHTML = '';
-      document.getElementById('modalDate').textContent = `Кадр #${num}`;
-      document.getElementById('modalTitle').textContent = CUTE_NOTES[(num - 1) % CUTE_NOTES.length];
-      document.getElementById('modalDesc').textContent = 'Один из наших любимых моментов вместе ♡';
 
       modalImgBox.style.display = 'flex';
       modalImg.src = imgPath;
@@ -1492,10 +1497,9 @@
     function renderScrapbook() {
       scrapbookGrid.innerHTML = '';
       photoNumbers.forEach((num, idx) => {
-        const tilt = ((num * 7 + idx * 3) % 7 - 3) * 0.85; // от -2.5deg до +2.5deg
+        const tilt = ((num * 7 + idx * 3) % 7 - 3) * 0.85;
         const tapeTilt = ((num * 5) % 9 - 4) * 1.1;
         const tapeColor = TAPE_COLORS[num % TAPE_COLORS.length];
-        const note = CUTE_NOTES[(num - 1) % CUTE_NOTES.length];
 
         const card = document.createElement('div');
         card.className = 'scrap-card';
@@ -1513,8 +1517,7 @@
             </div>
           </div>
           <div class="scrap-caption">
-            <span class="scrap-num">#${String(num).padStart(2, '0')}</span>
-            <span class="scrap-tag">${note}</span>
+            <span class="scrap-num">#${String(num).padStart(2, '0')} ♡</span>
           </div>
         `;
 
