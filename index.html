@@ -328,8 +328,8 @@
     }
 
     .sub-header {
-      max-width: 820px;
-      margin: 0 auto 28px;
+      max-width: 860px;
+      margin: 0 auto 20px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -346,9 +346,9 @@
     .back-btn, .story-btn, .soft-pill-btn {
       font-family: 'Comfortaa', cursive;
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       border-radius: 999px;
-      padding: 10px 16px;
+      padding: 10px 15px;
       cursor: pointer;
       transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
     }
@@ -663,10 +663,92 @@
       50% { transform: scale(1.16); }
     }
 
-    /* ================= ВКЛАДКА ФОТОАППАРАТ (СКРАПБУК) ================= */
+    /* ================= ВКЛАДКА ФОТОАППАРАТ (СКРАПБУК + НАКЛЕЙКИ) ================= */
+    .sticker-bar {
+      max-width: 860px;
+      margin: 0 auto 22px;
+      background: rgba(255, 250, 243, 0.92);
+      backdrop-filter: blur(8px);
+      border: 2.5px solid #ffffff;
+      border-radius: 24px;
+      padding: 12px 16px;
+      box-shadow: 0 8px 20px rgba(135, 86, 98, 0.12);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sticker-bar-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sticker-hint {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--brown-soft);
+    }
+
+    .sticker-hint strong {
+      color: var(--pink-deep);
+    }
+
+    .clear-stickers-btn {
+      font-family: 'Comfortaa', cursive;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--pink-deep);
+      background: #ffeef3;
+      border: 1.5px solid #ffd1de;
+      border-radius: 999px;
+      padding: 5px 12px;
+      cursor: pointer;
+    }
+
+    .clear-stickers-btn:hover {
+      background: #ffe0ea;
+    }
+
+    .sticker-palette {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .sticker-choice {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      border: 2px solid #f5dce3;
+      background: #fff;
+      font-size: 1.35rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .sticker-choice:hover {
+      transform: scale(1.1);
+    }
+
+    .sticker-choice.active {
+      border-color: var(--pink-deep);
+      background: #ffe3ec;
+      transform: scale(1.14);
+      box-shadow: 0 4px 12px rgba(232, 90, 127, 0.25);
+    }
+
     .scrapbook-grid {
       max-width: 860px;
-      margin: 18px auto 0;
+      margin: 10px auto 0;
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
       gap: 28px 22px;
@@ -683,6 +765,13 @@
       cursor: pointer;
       transform: rotate(var(--tilt, 0deg));
       transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+      user-select: none;
+    }
+
+    .scrap-card.sticker-mode {
+      cursor: copy;
+      outline: 2.5px dashed #ff9bb5;
+      outline-offset: 3px;
     }
 
     .scrap-card:hover {
@@ -724,6 +813,7 @@
       height: 100%;
       object-fit: cover;
       display: block;
+      pointer-events: none;
     }
 
     .scrap-photo.no-img img {
@@ -745,6 +835,131 @@
       font-weight: 700;
       font-size: 0.86rem;
       color: var(--brown-soft);
+    }
+
+    /* Приклеенные наклейки на карточке */
+    .placed-sticker {
+      position: absolute;
+      font-size: 1.75rem;
+      transform: translate(-50%, -50%) rotate(var(--s-rot, 0deg));
+      z-index: 6;
+      filter: drop-shadow(0 3px 5px rgba(80, 40, 50, 0.25));
+      cursor: pointer;
+      animation: stickerSlap 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition: transform 0.15s ease;
+    }
+
+    .placed-sticker:hover {
+      transform: translate(-50%, -50%) rotate(var(--s-rot, 0deg)) scale(1.22);
+    }
+
+    @keyframes stickerSlap {
+      from { transform: translate(-50%, -50%) scale(1.8) rotate(15deg); opacity: 0.4; }
+      to { transform: translate(-50%, -50%) scale(1) rotate(var(--s-rot, 0deg)); opacity: 1; }
+    }
+
+    /* ================= МОДАЛЬНОЕ ОКНО ФОТОБУДКИ (PHOTO BOOTH) ================= */
+    .booth-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 230;
+      background: rgba(65, 38, 46, 0.68);
+      backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      overflow-y: auto;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .booth-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .booth-machine-slot {
+      width: 100%;
+      max-width: 280px;
+      height: 16px;
+      background: #3d2830;
+      border-radius: 999px;
+      box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.5), 0 2px 0 rgba(255, 255, 255, 0.2);
+      margin-bottom: -8px;
+      z-index: 3;
+    }
+
+    .booth-strip-wrap {
+      overflow: hidden;
+      padding: 8px 14px 18px;
+      max-height: 76vh;
+      overflow-y: auto;
+    }
+
+    .booth-strip {
+      width: 245px;
+      background: #fffdf9;
+      border-radius: 12px;
+      padding: 14px 14px 20px;
+      box-shadow: 0 22px 48px rgba(30, 12, 18, 0.42);
+      border: 2px solid #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      animation: printStrip 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes printStrip {
+      from { transform: translateY(-65%); opacity: 0.2; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .booth-frame {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #ffe6ee;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .booth-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .booth-stamp {
+      text-align: center;
+      padding-top: 6px;
+      border-top: 1.5px dashed #f2c6d4;
+    }
+
+    .booth-stamp-title {
+      font-family: 'Comfortaa', cursive;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--pink-deep);
+      letter-spacing: 1px;
+    }
+
+    .booth-stamp-date {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--brown-soft);
+      margin-top: 2px;
+    }
+
+    .booth-controls {
+      display: flex;
+      gap: 10px;
+      margin-top: 8px;
     }
 
     /* ================= МОДАЛЬНОЕ ОКНО КАРТОЧКИ / СЮРПРИЗА ================= */
@@ -1089,21 +1304,44 @@
     <div class="timeline" id="memoriesTimeline"></div>
   </section>
 
-  <!-- ВКЛАДКА ФОТОАППАРАТ (СКРАПБУК) -->
+  <!-- ВКЛАДКА ФОТОАППАРАТ (СКРАПБУК + НАКЛЕЙКИ + ФОТОБУДКА) -->
   <section class="sub-page" id="cameraPage">
     <div class="sub-header">
       <button class="back-btn" id="closeCamera">← Назад</button>
       <div class="header-actions">
         <button class="soft-pill-btn" id="shufflePhotosBtn">✨ Перемешать</button>
-        <button class="story-btn" id="randomPhotoBtn">🎲 Случайный кадр</button>
+        <button class="soft-pill-btn" id="randomPhotoBtn">🎲 Случайный кадр</button>
+        <button class="story-btn" id="openBoothBtn">🎞️ Фотобудка</button>
       </div>
       <div class="sub-title-wrap">
         <h2 class="sub-title">Наш фотоальбом 📸</h2>
         <p class="sub-subtitle">Любимые кадры (красивые или смешные ахахаххх)</p>
       </div>
     </div>
+
+    <!-- Панель наклеек -->
+    <div class="sticker-bar">
+      <div class="sticker-bar-top">
+        <span class="sticker-hint" id="stickerHint">✨ Выбери наклейку и нажми на любое фото, чтобы приклеить:</span>
+        <button type="button" class="clear-stickers-btn" id="clearAllStickersBtn">🧹 Очистить</button>
+      </div>
+      <div class="sticker-palette" id="stickerPalette"></div>
+    </div>
+
     <div class="scrapbook-grid" id="scrapbookGrid"></div>
   </section>
+
+  <!-- МОДАЛЬНОЕ ОКНО ФОТОБУДКИ -->
+  <div class="booth-overlay" id="boothOverlay">
+    <div class="booth-machine-slot"></div>
+    <div class="booth-strip-wrap">
+      <div class="booth-strip" id="boothStrip"></div>
+    </div>
+    <div class="booth-controls">
+      <button class="story-btn" id="newBoothStripBtn">📸 Снять новую серию</button>
+      <button class="back-btn" id="closeBoothBtn">Закрыть</button>
+    </div>
+  </div>
 
   <!-- МОДАЛЬНОЕ ОКНО КАРТОЧКИ / СЮРПРИЗА -->
   <div class="modal-overlay" id="photoModal">
@@ -1465,7 +1703,7 @@
       photoModal.classList.add('open');
     });
 
-    /* ===== 4. ВКЛАДКА ФОТОАППАРАТ (СКРАПБУК ИЗ ПАПКИ Photo/, 22 ФОТО БЕЗ ОПИСАНИЙ) ===== */
+    /* ===== 4. ВКЛАДКА ФОТОАППАРАТ (СКРАПБУК + НАКЛЕЙКИ + ФОТОБУДКА) ===== */
     const PHOTO_COUNT = 22;
 
     const TAPE_COLORS = [
@@ -1475,6 +1713,56 @@
       'rgba(216, 243, 220, 0.75)',
       'rgba(235, 204, 255, 0.72)'
     ];
+
+    const AVAILABLE_STICKERS = ['💗', '🐱', '✨', '🎀', '🌸', '🔥', '🥰', '👑', '🍓', '💋', '🐾', '💫'];
+    const STORAGE_STICKERS_KEY = 'our_3_months_stickers_v1';
+
+    let savedStickers = {};
+    try {
+      savedStickers = JSON.parse(localStorage.getItem(STORAGE_STICKERS_KEY)) || {};
+    } catch (e) {
+      savedStickers = {};
+    }
+
+    function persistStickers() {
+      try {
+        localStorage.setItem(STORAGE_STICKERS_KEY, JSON.stringify(savedStickers));
+      } catch (e) {}
+    }
+
+    let selectedSticker = null;
+    const stickerPalette = document.getElementById('stickerPalette');
+    const stickerHint = document.getElementById('stickerHint');
+
+    AVAILABLE_STICKERS.forEach(emoji => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'sticker-choice';
+      btn.textContent = emoji;
+      btn.addEventListener('click', () => {
+        if (selectedSticker === emoji) {
+          selectedSticker = null;
+          btn.classList.remove('active');
+          stickerHint.innerHTML = '✨ Выбери наклейку и нажми на любое фото, чтобы приклеить:';
+        } else {
+          selectedSticker = emoji;
+          document.querySelectorAll('.sticker-choice').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          stickerHint.innerHTML = `Выбрана наклейка <strong>${emoji}</strong> — тапни по фото (повторный клик по наклейке снимет её)`;
+        }
+        document.querySelectorAll('.scrap-card').forEach(c => {
+          c.classList.toggle('sticker-mode', Boolean(selectedSticker));
+        });
+      });
+      stickerPalette.appendChild(btn);
+    });
+
+    document.getElementById('clearAllStickersBtn').addEventListener('click', () => {
+      savedStickers = {};
+      persistStickers();
+      renderScrapbook();
+      showToast('Все наклейки убраны 🧹');
+    });
 
     let photoNumbers = Array.from({ length: PHOTO_COUNT }, (_, i) => i + 1);
     const scrapbookGrid = document.getElementById('scrapbookGrid');
@@ -1494,6 +1782,29 @@
       photoModal.classList.add('open');
     }
 
+    function renderCardStickers(card, num) {
+      card.querySelectorAll('.placed-sticker').forEach(el => el.remove());
+      const list = savedStickers[num] || [];
+      list.forEach((st, idx) => {
+        const el = document.createElement('span');
+        el.className = 'placed-sticker';
+        el.textContent = st.emoji;
+        el.style.left = st.x + '%';
+        el.style.top = st.y + '%';
+        el.style.setProperty('--s-rot', st.rot + 'deg');
+        el.title = 'Нажми, чтобы отклеить';
+
+        el.addEventListener('click', (e) => {
+          e.stopPropagation();
+          savedStickers[num].splice(idx, 1);
+          persistStickers();
+          renderCardStickers(card, num);
+        });
+
+        card.appendChild(el);
+      });
+    }
+
     function renderScrapbook() {
       scrapbookGrid.innerHTML = '';
       photoNumbers.forEach((num, idx) => {
@@ -1502,7 +1813,7 @@
         const tapeColor = TAPE_COLORS[num % TAPE_COLORS.length];
 
         const card = document.createElement('div');
-        card.className = 'scrap-card';
+        card.className = 'scrap-card' + (selectedSticker ? ' sticker-mode' : '');
         card.style.setProperty('--tilt', `${tilt}deg`);
         card.style.setProperty('--tape-tilt', `${tapeTilt}deg`);
         card.style.setProperty('--tape-color', tapeColor);
@@ -1521,7 +1832,24 @@
           </div>
         `;
 
-        card.addEventListener('click', () => openScrapPhotoModal(num));
+        renderCardStickers(card, num);
+
+        card.addEventListener('click', (e) => {
+          if (selectedSticker) {
+            const rect = card.getBoundingClientRect();
+            const xPct = Math.min(92, Math.max(8, ((e.clientX - rect.left) / rect.width) * 100));
+            const yPct = Math.min(92, Math.max(8, ((e.clientY - rect.top) / rect.height) * 100));
+            const rot = Math.round((Math.random() - 0.5) * 32);
+
+            if (!savedStickers[num]) savedStickers[num] = [];
+            savedStickers[num].push({ emoji: selectedSticker, x: xPct.toFixed(1), y: yPct.toFixed(1), rot });
+            persistStickers();
+            renderCardStickers(card, num);
+          } else {
+            openScrapPhotoModal(num);
+          }
+        });
+
         scrapbookGrid.appendChild(card);
       });
     }
@@ -1541,6 +1869,52 @@
       const randomNum = photoNumbers[Math.floor(Math.random() * photoNumbers.length)];
       spawnHeartRain(14);
       openScrapPhotoModal(randomNum);
+    });
+
+    /* Режим «Фотобудка» (Photo Booth) */
+    const boothOverlay = document.getElementById('boothOverlay');
+    const boothStrip = document.getElementById('boothStrip');
+
+    function generatePhotoBoothStrip() {
+      const pool = Array.from({ length: PHOTO_COUNT }, (_, i) => i + 1);
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      const chosen = pool.slice(0, 4);
+
+      boothStrip.style.animation = 'none';
+      void boothStrip.offsetWidth;
+      boothStrip.style.animation = 'printStrip 0.75s cubic-bezier(0.22, 1, 0.36, 1)';
+
+      boothStrip.innerHTML = chosen.map(num => `
+        <div class="booth-frame">
+          <img src="Photo/${num}.jpg" alt="Кадр ${num}">
+        </div>
+      `).join('') + `
+        <div class="booth-stamp">
+          <div class="booth-stamp-title">3 MONTHS ♡</div>
+          <div class="booth-stamp-date">с 13.09 · навсегда</div>
+        </div>
+      `;
+    }
+
+    document.getElementById('openBoothBtn').addEventListener('click', () => {
+      generatePhotoBoothStrip();
+      boothOverlay.classList.add('open');
+      spawnHeartRain(12);
+    });
+
+    document.getElementById('newBoothStripBtn').addEventListener('click', () => {
+      generatePhotoBoothStrip();
+    });
+
+    document.getElementById('closeBoothBtn').addEventListener('click', () => {
+      boothOverlay.classList.remove('open');
+    });
+
+    boothOverlay.addEventListener('click', (e) => {
+      if (e.target === boothOverlay) boothOverlay.classList.remove('open');
     });
 
     /* ===== 5. РЕЖИМ СЛАЙД-ШОУ / СТОРИС ===== */
