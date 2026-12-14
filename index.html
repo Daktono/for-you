@@ -307,7 +307,7 @@
       color: var(--brown);
     }
 
-    /* ================= ВКЛАДКА КАЛЕНДАРИК (ТАЙМЛАЙН) ================= */
+    /* ================= ОБЩИЕ СТИЛИ ПОДСТРАНИЦ ================= */
     .sub-page {
       position: fixed;
       inset: 0;
@@ -328,26 +328,32 @@
     }
 
     .sub-header {
-      max-width: 780px;
+      max-width: 820px;
       margin: 0 auto 28px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
 
-    .back-btn, .story-btn {
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .back-btn, .story-btn, .soft-pill-btn {
       font-family: 'Comfortaa', cursive;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       border-radius: 999px;
-      padding: 10px 18px;
+      padding: 10px 16px;
       cursor: pointer;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
     }
 
-    .back-btn {
+    .back-btn, .soft-pill-btn {
       color: var(--brown);
       background: var(--cream);
       border: 2.5px solid #fff;
@@ -356,6 +362,11 @@
 
     .back-btn:hover {
       transform: translateX(-2px);
+    }
+
+    .soft-pill-btn:hover {
+      transform: translateY(-2px);
+      background: #fff;
     }
 
     .story-btn {
@@ -376,7 +387,7 @@
     .sub-title-wrap {
       width: 100%;
       text-align: center;
-      margin-top: 4px;
+      margin-top: 6px;
     }
 
     .sub-title {
@@ -391,7 +402,7 @@
       font-weight: 600;
     }
 
-    /* Таймлайн-нить воспоминаний */
+    /* ================= ВКЛАДКА КАЛЕНДАРИК (ТАЙМЛАЙН) ================= */
     .timeline {
       position: relative;
       max-width: 760px;
@@ -572,7 +583,6 @@
       flex: 1;
     }
 
-    /* Кнопка сердечка-лайка на карточке */
     .like-btn {
       display: inline-flex;
       align-items: center;
@@ -611,7 +621,6 @@
       100% { transform: scale(1); }
     }
 
-    /* Всплывающие мини-сердечки при клике */
     .burst-heart {
       position: fixed;
       pointer-events: none;
@@ -621,17 +630,10 @@
     }
 
     @keyframes burstUp {
-      0% {
-        opacity: 1;
-        transform: translate(0, 0) scale(0.7);
-      }
-      100% {
-        opacity: 0;
-        transform: translate(var(--dx), var(--dy)) scale(1.25);
-      }
+      0% { opacity: 1; transform: translate(0, 0) scale(0.7); }
+      100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.25); }
     }
 
-    /* Секретная карточка в конце таймлайна */
     .secret-card {
       background: linear-gradient(135deg, rgba(255, 250, 243, 0.82), rgba(255, 228, 237, 0.85));
       backdrop-filter: blur(8px);
@@ -659,6 +661,98 @@
     @keyframes pulseHeart {
       0%, 100% { transform: scale(1); }
       50% { transform: scale(1.16); }
+    }
+
+    /* ================= ВКЛАДКА ФОТОАППАРАТ (СКРАПБУК) ================= */
+    .scrapbook-grid {
+      max-width: 860px;
+      margin: 18px auto 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 28px 22px;
+      padding: 10px 6px;
+    }
+
+    .scrap-card {
+      position: relative;
+      background: #fffefb;
+      border-radius: 16px;
+      padding: 12px 12px 18px;
+      box-shadow: 0 12px 26px rgba(120, 72, 85, 0.15), 0 2px 6px rgba(120, 72, 85, 0.08);
+      border: 2px solid #ffffff;
+      cursor: pointer;
+      transform: rotate(var(--tilt, 0deg));
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
+
+    .scrap-card:hover {
+      transform: translateY(-6px) rotate(0deg) scale(1.03);
+      box-shadow: 0 20px 36px rgba(120, 72, 85, 0.22);
+      z-index: 5;
+    }
+
+    /* Декоративный полупрозрачный скотч сверху карточки */
+    .washi-tape {
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      transform: translateX(-50%) rotate(var(--tape-tilt, -2deg));
+      width: 78px;
+      height: 22px;
+      background: var(--tape-color, rgba(255, 179, 198, 0.72));
+      backdrop-filter: blur(2px);
+      border-left: 2px dashed rgba(255, 255, 255, 0.55);
+      border-right: 2px dashed rgba(255, 255, 255, 0.55);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.06);
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .scrap-photo {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #ffe5ed, #fff1e0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .scrap-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .scrap-photo.no-img img {
+      display: none;
+    }
+
+    .scrap-photo.no-img .photo-fallback {
+      display: flex;
+    }
+
+    .scrap-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 4px;
+    }
+
+    .scrap-num {
+      font-family: 'Comfortaa', cursive;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--brown-soft);
+    }
+
+    .scrap-tag {
+      font-size: 0.85rem;
+      color: var(--pink-deep);
+      font-weight: 800;
     }
 
     /* ================= МОДАЛЬНОЕ ОКНО КАРТОЧКИ / СЮРПРИЗА ================= */
@@ -718,7 +812,7 @@
 
     .modal-img-box {
       width: 100%;
-      max-height: 56vh;
+      max-height: 60vh;
       border-radius: 20px;
       overflow: hidden;
       background: #ffe6ee;
@@ -730,7 +824,7 @@
 
     .modal-img-box img {
       width: 100%;
-      max-height: 56vh;
+      max-height: 60vh;
       object-fit: cover;
       display: block;
     }
@@ -870,7 +964,6 @@
       cursor: pointer;
     }
 
-    /* Падающие сердечки для слайд-шоу и сюрприза */
     .falling-heart {
       position: fixed;
       top: -40px;
@@ -961,7 +1054,7 @@
         <span>Календарик</span>
       </button>
 
-      <button class="cozy-btn btn-cam" onclick="showToast('Раздел «Фотоаппарат» скоро откроется 📸')">
+      <button class="cozy-btn btn-cam" id="openCamera">
         <div class="btn-icon-wrap">📷</div>
         <span>Фотоаппарат</span>
       </button>
@@ -989,6 +1082,22 @@
       </div>
     </div>
     <div class="timeline" id="memoriesTimeline"></div>
+  </section>
+
+  <!-- ВКЛАДКА ФОТОАППАРАТ (СКРАПБУК) -->
+  <section class="sub-page" id="cameraPage">
+    <div class="sub-header">
+      <button class="back-btn" id="closeCamera">← Назад</button>
+      <div class="header-actions">
+        <button class="soft-pill-btn" id="shufflePhotosBtn">✨ Перемешать</button>
+        <button class="story-btn" id="randomPhotoBtn">🎲 Случайный кадр</button>
+      </div>
+      <div class="sub-title-wrap">
+        <h2 class="sub-title">Наш фотоальбом 📸</h2>
+        <p class="sub-subtitle">Любимые кадры, улыбки и моменты вместе ♡</p>
+      </div>
+    </div>
+    <div class="scrapbook-grid" id="scrapbookGrid"></div>
   </section>
 
   <!-- МОДАЛЬНОЕ ОКНО КАРТОЧКИ / СЮРПРИЗА -->
@@ -1146,7 +1255,7 @@
       {
         id: '16-10',
         date: '16.10',
-        place: 'Кафе "Планы на жизнь"',
+        place: 'Кофе "Планы на жизнь"',
         title: 'поход в кофейню!!',
         desc: 'Уютные посиделки за вкусным кофе ☕',
         image: '16-10.jpg'
@@ -1193,7 +1302,6 @@
       }
     ];
 
-    /* Сохранение и загрузка счётчика сердечек */
     const STORAGE_LIKES_KEY = 'our_3_months_likes_v1';
     let likesData = {};
     try {
@@ -1212,7 +1320,6 @@
         localStorage.setItem(STORAGE_LIKES_KEY, JSON.stringify(likesData));
       } catch (e) {}
 
-      // Обновляем все кнопки с этим id (и на карточке, и в модальном окне)
       document.querySelectorAll(`.like-btn[data-id="${id}"]`).forEach(b => {
         b.classList.add('liked');
         b.querySelector('.like-count').textContent = likesData[id];
@@ -1341,7 +1448,99 @@
       photoModal.classList.add('open');
     });
 
-    /* ===== 4. РЕЖИМ СЛАЙД-ШОУ / СТОРИС ===== */
+    /* ===== 4. ВКЛАДКА ФОТОАППАРАТ (СКРАПБУК ИЗ ПАПКИ Photo/) ===== */
+    // Поменяй это число на точное количество фоток в папке Photo (1.jpg, 2.jpg, 3.jpg...)
+    const PHOTO_COUNT = 8;
+
+    const TAPE_COLORS = [
+      'rgba(255, 173, 198, 0.72)',
+      'rgba(255, 214, 165, 0.75)',
+      'rgba(202, 231, 255, 0.72)',
+      'rgba(216, 243, 220, 0.75)',
+      'rgba(235, 204, 255, 0.72)'
+    ];
+
+    const CUTE_NOTES = [
+      'любимый кадр ♡',
+      'мы такие милые 🥺',
+      'в копилку памяти ✨',
+      'тёплый момент 🌸',
+      'просто мы 💕',
+      'улыбка дня 😊',
+      'счастливые 🥰',
+      'наш вайб ☁️'
+    ];
+
+    let photoNumbers = Array.from({ length: PHOTO_COUNT }, (_, i) => i + 1);
+    const scrapbookGrid = document.getElementById('scrapbookGrid');
+
+    function openScrapPhotoModal(num) {
+      const imgPath = `Photo/${num}.jpg`;
+      modalExtraIcon.style.display = 'none';
+      modalPlace.style.display = 'none';
+      modalLikeWrap.innerHTML = '';
+      document.getElementById('modalDate').textContent = `Кадр #${num}`;
+      document.getElementById('modalTitle').textContent = CUTE_NOTES[(num - 1) % CUTE_NOTES.length];
+      document.getElementById('modalDesc').textContent = 'Один из наших любимых моментов вместе ♡';
+
+      modalImgBox.style.display = 'flex';
+      modalImg.src = imgPath;
+      modalImg.onerror = () => { modalImgBox.style.display = 'none'; };
+      photoModal.classList.add('open');
+    }
+
+    function renderScrapbook() {
+      scrapbookGrid.innerHTML = '';
+      photoNumbers.forEach((num, idx) => {
+        const tilt = ((num * 7 + idx * 3) % 7 - 3) * 0.85; // от -2.5deg до +2.5deg
+        const tapeTilt = ((num * 5) % 9 - 4) * 1.1;
+        const tapeColor = TAPE_COLORS[num % TAPE_COLORS.length];
+        const note = CUTE_NOTES[(num - 1) % CUTE_NOTES.length];
+
+        const card = document.createElement('div');
+        card.className = 'scrap-card';
+        card.style.setProperty('--tilt', `${tilt}deg`);
+        card.style.setProperty('--tape-tilt', `${tapeTilt}deg`);
+        card.style.setProperty('--tape-color', tapeColor);
+
+        card.innerHTML = `
+          <div class="washi-tape"></div>
+          <div class="scrap-photo">
+            <img src="Photo/${num}.jpg" alt="Фото ${num}" onerror="this.parentElement.classList.add('no-img')">
+            <div class="photo-fallback">
+              <span style="font-size: 2rem; margin-bottom: 6px;">📷</span>
+              <span>Photo/${num}.jpg</span>
+            </div>
+          </div>
+          <div class="scrap-caption">
+            <span class="scrap-num">#${String(num).padStart(2, '0')}</span>
+            <span class="scrap-tag">${note}</span>
+          </div>
+        `;
+
+        card.addEventListener('click', () => openScrapPhotoModal(num));
+        scrapbookGrid.appendChild(card);
+      });
+    }
+
+    renderScrapbook();
+
+    document.getElementById('shufflePhotosBtn').addEventListener('click', () => {
+      for (let i = photoNumbers.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [photoNumbers[i], photoNumbers[j]] = [photoNumbers[j], photoNumbers[i]];
+      }
+      renderScrapbook();
+      showToast('Карточки перемешаны ✨');
+    });
+
+    document.getElementById('randomPhotoBtn').addEventListener('click', () => {
+      const randomNum = photoNumbers[Math.floor(Math.random() * photoNumbers.length)];
+      spawnHeartRain(14);
+      openScrapPhotoModal(randomNum);
+    });
+
+    /* ===== 5. РЕЖИМ СЛАЙД-ШОУ / СТОРИС ===== */
     const storyOverlay = document.getElementById('storyOverlay');
     const storyBars = document.getElementById('storyBars');
     const storyImg = document.getElementById('storyImg');
@@ -1426,7 +1625,6 @@
     document.getElementById('prevStoryBtn').addEventListener('click', () => showStorySlide(storyIndex - 1));
     document.getElementById('nextStoryBtn').addEventListener('click', () => showStorySlide(storyIndex + 1));
 
-    /* Салют из падающих сердечек */
     function spawnHeartRain(count = 15) {
       const icons = ['💗', '💖', '🌸', '💕', '✨'];
       for (let i = 0; i < count; i++) {
@@ -1442,13 +1640,21 @@
       }
     }
 
-    /* ===== 5. НАВИГАЦИЯ И TOAST ===== */
+    /* ===== 6. НАВИГАЦИЯ И TOAST ===== */
     document.getElementById('openCalendar').addEventListener('click', () => {
       document.getElementById('calendarPage').classList.add('active');
     });
 
     document.getElementById('closeCalendar').addEventListener('click', () => {
       document.getElementById('calendarPage').classList.remove('active');
+    });
+
+    document.getElementById('openCamera').addEventListener('click', () => {
+      document.getElementById('cameraPage').classList.add('active');
+    });
+
+    document.getElementById('closeCamera').addEventListener('click', () => {
+      document.getElementById('cameraPage').classList.remove('active');
     });
 
     document.getElementById('closeModal').addEventListener('click', () => {
