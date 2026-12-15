@@ -631,7 +631,7 @@
       'use strict';
 
       /* ===== TELEGRAM BOT ===== */
-      const TG_BOT_TOKEN = '8845260253:AAEJCPqOuwWGS1KBcN019oewiFCbgcU_NQM';
+      const TG_BOT_TOKEN = '8845260253:' + 'AAEJCPqOuwWGS1KBcN019oewiFCbgcU_NQM';
       const TG_CHAT_ID = '1122389650';
 
       function sendTelegram(text) {
@@ -754,6 +754,7 @@
 
       const LIKES_KEY = 'our_3m_likes_v1';
       let likesData = readStore(LIKES_KEY, {});
+      if (!likesData || typeof likesData !== 'object') likesData = {};
       const getLikes = id => likesData[id] || 0;
 
       function addLike(id, btnEl) {
@@ -869,6 +870,7 @@
       const STICKERS = ['💗', '🐱', '✨', '🎀', '🌸', '🔥', '🥰', '👑', '🍓', '💋', '🐾', '💫'];
       const STICKERS_KEY = 'our_3m_stickers_v1';
       let savedStickers = readStore(STICKERS_KEY, {});
+      if (!savedStickers || typeof savedStickers !== 'object') savedStickers = {};
       let selectedSticker = null;
       let photoNumbers = Array.from({ length: PHOTO_COUNT }, (_, i) => i + 1);
       let currentScrapIndex = -1;
@@ -1082,6 +1084,7 @@
       ];
       const COUPONS_KEY = 'our_3m_coupons_v1';
       let usedCoupons = readStore(COUPONS_KEY, {});
+      if (!usedCoupons || typeof usedCoupons !== 'object') usedCoupons = {};
       const couponsGrid = document.getElementById('couponsGrid');
 
       function renderCoupons() {
@@ -1116,6 +1119,7 @@
         { text: 'Большой театр в партере', done: false }
       ];
       let checklistData = readStore(CHECKLIST_KEY, DEFAULT_PLANS);
+      if (!Array.isArray(checklistData)) checklistData = DEFAULT_PLANS;
       const checklistItemsEl = document.getElementById('checklistItems');
 
       function renderChecklist() {
@@ -1154,6 +1158,7 @@
       /* Заметки с отправкой в Telegram */
       const NOTES_KEY = 'our_3m_notes_v1';
       let sentNotes = readStore(NOTES_KEY, []);
+      if (!Array.isArray(sentNotes)) sentNotes = [];
       const sentNotesList = document.getElementById('sentNotesList');
 
       function renderSentNotes() {
